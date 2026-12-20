@@ -9,9 +9,13 @@ import {
     TransportKind
 } from 'vscode-languageclient/node';
 import * as Commands from './commands';
+import {
+    computeMultilineCommentEditsForChange
+} from '../common/multiline-comment';
 
 let client: LanguageClient;
 let diagnosticCollection: VSC.DiagnosticCollection;
+let isApplyingMultilineCommentEdit = false;
 
 export function activate(ctx: VSC.ExtensionContext) {
     const serverModulePath = ctx.asAbsolutePath(Path.join('dist', 'server.js'));
@@ -97,6 +101,84 @@ function onDidChangeTextDocument(ev: VSC.TextDocumentChangeEvent) {
             e.setDecorations(Commands.inlineErrorDecorationType, []);
         }
     });
+
+    handleMultilineCallComment(ev);
+}
+
+function handleMultilineCallComment(ev: VSC.TextDocumentChangeEvent) {
+    if (isApplyingMultilineCommentEdit) {
+        return;
+    }
+    if (
+        ev.reason === VSC.TextDocumentChangeReason.Undo ||
+        ev.reason === VSC.TextDocumentChangeReason.Redo
+    ) {
+        return;
+    }
+    if (ev.contentChanges.length !== 1) {
+        return;
+    }
+
+    const change = ev.contentChanges[0];
+    if (change.range.start.line !== change.range.end.line) {
+        return;
+    }
+
+    const lineIndex = change.range.start.line;
+    const doc = ev.document;
+    const lines = getDocumentLines(doc);
+
+    const edits = computeMultilineCommentEditsForChange(lines, {
+        line: lineIndex,
+        startChar: change.range.start.character,
+        endChar: change.range.end.character,
+        rangeLength: change.rangeLength,
+        text: change.text
+    });
+
+    if (!edits || edits.length === 0) {
+        return;
+    }
+
+    const editor = VSC.window.visibleTextEditors.find(
+        e => e.document.uri.toString() === doc.uri.toString()
+    );
+    if (!editor) {
+        return;
+    }
+
+    isApplyingMultilineCommentEdit = true;
+    editor
+        .edit(
+            editBuilder => {
+                for (const edit of edits!) {
+                    const range = new VSC.Range(
+                        edit.line,
+                        edit.startChar,
+                        edit.line,
+                        edit.endChar
+                    );
+                    editBuilder.replace(range, edit.newText);
+                }
+            },
+            { undoStopBefore: false, undoStopAfter: true }
+        )
+        .then(
+            () => {
+                isApplyingMultilineCommentEdit = false;
+            },
+            () => {
+                isApplyingMultilineCommentEdit = false;
+            }
+        );
+}
+
+function getDocumentLines(doc: VSC.TextDocument): string[] {
+    const lines: string[] = [];
+    for (let i = 0; i < doc.lineCount; i++) {
+        lines.push(doc.lineAt(i).text);
+    }
+    return lines;
 }
 
 export function deactivate(): Thenable<void> | undefined {

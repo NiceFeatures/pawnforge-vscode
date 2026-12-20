@@ -7,6 +7,17 @@ layout: default
   <a href="/amxxpawn-language/CHANGELOG.html">Histórico de Mudanças</a>
 </p>
 
+## [Version 1.6.0] - 2026-12-20
+### Added
+- **Conversão Automática de `//` para Comentário de Bloco (`/* ... */`) em Chamadas Multi-Linha**: Ao comentar a primeira linha de uma chamada de função multi-linha (como `log_to_file(\n ... \n);`) digitando `//` manualmente ou usando o atalho de comentar linha (`Ctrl+/` / `Ctrl+;`), a extensão envolve automaticamente toda a chamada com `/* ... */` até o parêntese `)` (e `;` opcional) de fechamento, evitando quebras de compilação causadas por linhas de argumentos órfãs.
+- * **Automatic `//` to Block Comment (`/* ... */`) Conversion on Multi-Line Function Calls**: Commenting the first line of a multi-line function call (such as `log_to_file(\n ... \n);`) either by typing `//` manually or via the Toggle Line Comment shortcut (`Ctrl+/` / `Ctrl+;`) now automatically wraps the entire call in `/* ... */` up to its closing `)` (and optional `;`), preventing compilation errors caused by orphaned argument lines.*
+- **Remoção Automática do Fechamento `*/` ao Descomentar a Primeira Linha**: Ao descomentar o início da chamada multi-linha — seja usando novamente o atalho `Ctrl+/` (que reverte `// /*` automaticamente) ou removendo `/*` manualmente (por seleção ou caractere por caractere com `Backspace`/`Delete`) — o delimitador ` */` correspondente da linha final é removido de forma simétrica, restaurando a chamada original intacta.
+- * **Automatic Closing `*/` Removal when Uncommenting the First Line**: Uncommenting the start of a multi-line call — either via `Ctrl+/` (automatically reverting `// /*`) or by manually removing `/*` (via selection delete or character-by-character `Backspace`/`Delete`) — symmetrically removes the matching ` */` on the closing line, restoring the original call cleanly.*
+
+### Performance & Reliability
+- **Proteções Semânticas para Chamadas Multi-Linha e Casos de Borda**: O analisador (`multiline-comment`) respeita strings com escapes Pawn (`^"`) e C (`\"`), chamadas aninhadas nos argumentos, comentários `//` ou segunda instrução após `);` na linha final, além de ignorar com segurança `Undo`/`Redo`, chamadas de linha única, parênteses não fechados, blocos `/* ... */` internos ou externos, estruturas de controle (`if`/`for`/`while`/`switch`), declarações de função (`public`/`stock`/`native`/`forward` ou seguidas de `{`) e expressões continuadas sem `;`.
+- * **Semantic Safeguards for Multi-Line Calls & Edge Cases**: The analyzer (`multiline-comment`) respects Pawn (`^"`) and C (`\"`) escaped strings, nested argument calls, trailing `//` comments or chained statements after `);`, while safely ignoring `Undo`/`Redo`, single-line calls, unclosed parentheses, inner or enclosing `/* ... */` blocks, control flow statements (`if`/`for`/`while`/`switch`), function declarations (`public`/`stock`/`native`/`forward` or brace-followed headers), and non-terminated expressions.*
+
 ## [Version 1.5.9] - 2026-09-23
 > 💡 **Agradecimentos especiais / Special thanks:** [@iXP0Mt](https://github.com/iXP0Mt) pelo reporte detalhado e feedback valioso na [Issue #1](https://github.com/NiceFeatures/pawnforge-vscode/issues/1)!
 
