@@ -26,8 +26,8 @@
 ---
 
 <p align="center">
-  <a href="/amxxpawn-language/">Página Inicial</a> | 
-  <a href="/amxxpawn-language/CHANGELOG.html">Histórico de Mudanças</a>
+  <a href="/pawnforge-vscode/">Página Inicial</a> | 
+  <a href="/pawnforge-vscode/CHANGELOG.html">Histórico de Mudanças</a>
 </p>
 
 This project revives and modernizes the development experience for **AMX Mod X** scripters. If you love creating plugins for Half-Life, Counter-Strike 1.6, and other GoldSrc mods but miss modern tools, this extension is for you.
