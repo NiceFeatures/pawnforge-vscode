@@ -41,7 +41,7 @@ jobs:
           vsce package --out "pawnforge-${VERSION}.vsix"
 
       - name: Publish to Open VSX
-        run: npx --yes ovsx publish "${{ env.VSIX_FILE }}" --trusted-publishing
+        run: npx --yes ovsx@latest publish "${{ env.VSIX_FILE }}" --trusted-publishing
 
       - name: Create Release and Upload
         uses: softprops/action-gh-release@v2
