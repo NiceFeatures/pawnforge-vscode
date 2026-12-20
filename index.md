@@ -34,7 +34,7 @@ This project revives and modernizes the development experience for **AMX Mod X**
 
 It transforms VS Code into a powerful IDE for Pawn, bringing features that were previously exclusive to newer languages.
 
-## ✨ What's New (v1.6.0)
+## ✨ What's New (v1.6.1)
 ### Added
 - **Conversão Automática de `//` para Comentário de Bloco (`/* ... */`) em Chamadas Multi-Linha**: Ao comentar a primeira linha de uma chamada de função multi-linha (como `log_to_file(\n ... \n);`) digitando `//` manualmente ou usando o atalho de comentar linha (`Ctrl+/` / `Ctrl+;`), a extensão envolve automaticamente toda a chamada com `/* ... */` até o parêntese `)` (e `;` opcional) de fechamento, evitando quebras de compilação causadas por linhas de argumentos órfãs.
 - * **Automatic `//` to Block Comment (`/* ... */`) Conversion on Multi-Line Function Calls**: Commenting the first line of a multi-line function call (such as `log_to_file(\n ... \n);`) either by typing `//` manually or via the Toggle Line Comment shortcut (`Ctrl+/` / `Ctrl+;`) now automatically wraps the entire call in `/* ... */` up to its closing `)` (and optional `;`), preventing compilation errors caused by orphaned argument lines.*
