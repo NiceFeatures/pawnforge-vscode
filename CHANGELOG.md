@@ -1,11 +1,7 @@
 ---
 layout: default
+title: Histórico de Mudanças
 ---
-
-<p align="center">
-  <a href="/pawnforge-vscode/">Página Inicial</a> | 
-  <a href="/pawnforge-vscode/CHANGELOG.html">Histórico de Mudanças</a>
-</p>
 
 ## [Version 1.6.1] - 2026-12-20
 ### Added
@@ -121,8 +117,8 @@ layout: default
   - Implemented client-side include directory resolution cache (`getResolvedIncludeDirsClient`), removing synchronous disk traversals before calling `amxxpc`.
   - Empty directory pruning: only folders actually containing `.inc` headers are passed as `-i` flags to `amxxpc`, speeding up compiler disk lookups.
   - In-memory caching of compiler executable lookup with reactive configuration invalidation.*
-- **Suíte de Benchmark e Histórico de Builds (`npm run benchmark`)**: Nova ferramenta de benchmark automatizada que mede o tempo de execução em milissegundos, persiste o histórico de builds em [`benchmark-history.json`](file:///c:/Users/iceeedR/Desktop/amxxpawn-language/benchmark-history.json) e gera relatórios comparativos em [`BENCHMARKS.md`](file:///c:/Users/iceeedR/Desktop/amxxpawn-language/BENCHMARKS.md).
-- * **Integrated Benchmark Suite & Build History (`npm run benchmark`)**: Automated benchmark tool measuring millisecond timings, persisting build history in [`benchmark-history.json`](file:///c:/Users/iceeedR/Desktop/amxxpawn-language/benchmark-history.json) and auto-generating comparison reports in [`BENCHMARKS.md`](file:///c:/Users/iceeedR/Desktop/amxxpawn-language/BENCHMARKS.md).*
+- **Suíte de Benchmark e Histórico de Builds (`npm run benchmark`)**: Nova ferramenta de benchmark automatizada que mede o tempo de execução em milissegundos, persiste o histórico de builds em `benchmark-history.json` e gera relatórios comparativos em `BENCHMARKS.md`.
+- * **Integrated Benchmark Suite & Build History (`npm run benchmark`)**: Automated benchmark tool measuring millisecond timings, persisting build history in `benchmark-history.json` and auto-generating comparison reports in `BENCHMARKS.md`.*
 
 ### Fixed
 - **Configuração `amxxpawn.language.reparseInterval`**: Conectada a configuração ao temporizador de debounce do Language Server (com valor padrão de 300ms para máxima fluidez).

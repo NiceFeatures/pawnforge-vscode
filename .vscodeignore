@@ -27,3 +27,5 @@ index.md
 BENCHMARKS.md
 benchmark-history.json
 specs/**
+_layouts/**
+assets/**

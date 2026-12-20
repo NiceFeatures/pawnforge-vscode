@@ -1,6 +1,24 @@
 title: "PawnForge: AMX Mod X Studio"
 description: "An extended, modern and powerful development experience for the classic AMXXPawn language."
 
-theme: jekyll-theme-minimal
+url: "https://nicefeatures.github.io"
+baseurl: "/pawnforge-vscode"
 
-url: "https://NiceFeatures.github.io"
+markdown: kramdown
+
+exclude:
+  - node_modules
+  - src
+  - tests
+  - build
+  - dist
+  - docs
+  - specs
+  - graphify-out
+  - .agent
+  - .agents
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - esbuild.js
+  - "*.vsix"

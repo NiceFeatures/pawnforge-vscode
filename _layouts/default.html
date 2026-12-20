@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <link rel="icon" type="image/png" href="{{ '/images/extension-logo.png' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/images/extension-logo.png' | relative_url }}" alt="PawnForge" width="32" height="32" />
+        <span class="brand-name">PawnForge</span>
+        <span class="brand-tag">AMXX</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}">Início</a>
+        <a href="{{ '/CHANGELOG.html' | relative_url }}" class="nav-link{% if page.url contains 'CHANGELOG' %} is-active{% endif %}">Histórico de Mudanças</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=iceeedR.pawnforge" class="nav-link" target="_blank" rel="noopener">Marketplace</a>
+        <a href="https://open-vsx.org/extension/iceeedR/pawnforge" class="nav-link" target="_blank" rel="noopener">Open VSX</a>
+        <a href="https://github.com/NiceFeatures/pawnforge-vscode" class="nav-link nav-cta" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content{% if page.url contains 'CHANGELOG' %} changelog-page{% endif %}">
+    {% if page.url contains 'CHANGELOG' %}
+    <div class="page-banner">
+      <div class="page-banner-eyebrow">Release Notes</div>
+      <h1>Histórico de Mudanças</h1>
+      <p>Todas as melhorias, correções e otimizações do <strong>PawnForge: AMX Mod X Studio</strong>.</p>
+      <a class="back-link" href="{{ '/' | relative_url }}">← Voltar para a Página Inicial</a>
+    </div>
+    {% endif %}
+
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>PawnForge: AMX Mod X Studio</strong>
+        <span>Licenciado sob GPL-3.0 · Mantido por <a href="https://github.com/NiceFeatures" target="_blank" rel="noopener">NiceFeatures</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="{{ '/' | relative_url }}">Início</a>
+        <a href="{{ '/CHANGELOG.html' | relative_url }}">Changelog</a>
+        <a href="https://github.com/NiceFeatures/pawnforge-vscode/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/NiceFeatures/pawnforge-vscode/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
